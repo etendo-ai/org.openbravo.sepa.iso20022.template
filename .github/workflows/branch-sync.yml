@@ -1,0 +1,35 @@
+name: Branch sync
+
+on:
+  push:
+    branches: [develop, main, master]
+  status:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: branch-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync develop and the main branch
+    if: github.event_name != 'status' || (github.event.context == 'Module Tests' && github.event.state == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Open and merge the sync PR
+        env:
+          GH_TOKEN: ${{ secrets.ETENDOBOT_TOKEN || github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_REF: ${{ github.ref }}
+          STATUS_SHA: ${{ github.event.sha }}
+          MODULE_TESTS: ${{ vars.MODULE_TESTS }}
+        run: bash .github/scripts/branch-sync.sh
