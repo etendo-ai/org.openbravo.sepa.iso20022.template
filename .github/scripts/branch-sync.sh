@@ -73,7 +73,7 @@ fi
 
 if [ "$MERGE_RC" -ne 0 ]; then
   ASSIGNEE="$(gh api "repos/{owner}/{repo}/commits/$HEAD_SHA" --jq '.author.login // empty' 2>/dev/null || true)"
-  case "$ASSIGNEE" in ""|*"[bot]"|etendobot) ;; *) gh pr edit "$URL" --add-assignee "$ASSIGNEE" || true ;; esac
+  case "$ASSIGNEE" in ""|*"[bot]"|etendobot|EtendoAI-bot) ;; *) gh pr edit "$URL" --add-assignee "$ASSIGNEE" || true ;; esac
   echo "::warning::$URL conflicts with $BASE in:"
   echo "$MERGE" | tail -n +2
   exit 0
