@@ -27,7 +27,7 @@ jobs:
 
       - name: Open and merge the sync PR
         env:
-          GH_TOKEN: ${{ secrets.ETENDOBOT_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.ETENDO_AI_BOT_TOKEN || github.token }}
           EVENT_NAME: ${{ github.event_name }}
           PUSH_REF: ${{ github.ref }}
           STATUS_SHA: ${{ github.event.sha }}
